@@ -45,7 +45,7 @@ public class PengGang {
         return number/4;
     }
 
-    public void Peng(Player player, Tiles tile){
+    public static void Peng(Player player, Tiles tile){
         player.TilesInHand.add(tile);
         player.TilesInHand = Tiles_management.NeatenTile(player.TilesInHand);
         int pointer = -1;
@@ -55,13 +55,16 @@ public class PengGang {
                 tile1.setInHand(false);
                 player.TilesInHand.get(pointer+1).setInHand(false);
                 player.TilesInHand.get(pointer+2).setInHand(false);
+                player.PengTiles.add(tile1);
+                player.PengTiles.add(player.TilesInHand.get(pointer+1));
+                player.PengTiles.add(player.TilesInHand.get(pointer+2));
                 player.three++;
                 break;
             }
         }
     }
 
-    public void MingGang(Player player, Tiles tile){
+    public static void MingGang(Player player, Tiles tile){
         player.TilesInHand.add(tile);
         player.TilesInHand = Tiles_management.NeatenTile(player.TilesInHand);
         int pointer = -1;
@@ -72,53 +75,36 @@ public class PengGang {
                 player.TilesInHand.get(pointer+1).setInHand(false);
                 player.TilesInHand.get(pointer+2).setInHand(false);
                 player.TilesInHand.get(pointer+3).setInHand(false);
+                player.GangTiles.add(tile1);
+                player.GangTiles.add(player.TilesInHand.get(pointer+1));
+                player.GangTiles.add(player.TilesInHand.get(pointer+2));
+                player.GangTiles.add(player.TilesInHand.get(pointer+3));
                 player.three++;
                 break;
             }
         }
-
     }
 
-    public static void AnGang(Player player){
-        ArrayList<Tiles> Gang = new ArrayList<>();
-        for(int i = 0;i<player.TilesInHand.size();i++){
-            if(checkUnUsedNumber(player.TilesInHand,player.TilesInHand.get(i)) == 4){
-                Gang.add(player.TilesInHand.get(i));
-                i = i + 3;
-            }
-        }
-        System.out.println("Here is the tile you can AnGang: ");
-        for(Tiles tiles2: Gang){
-            System.out.print(tiles2.getNumber()+tiles2.getType()+"  ");
-        }
-        System.out.println();
-        System.out.println("Please enter the tile you want to AnGang: ");
-        Scanner scanner = new Scanner(System.in);
-        String t = scanner.next();
-
-        boolean find = false;
-        for(Tiles tiles3:Gang){
-            if((tiles3.getNumber()+tiles3.getType()).equals(t)){
-                int pointer2 = -1;
-                for(Tiles tiles4: player.TilesInHand){
-                    pointer2++;
-                    if(tiles3.isSame(tiles4)){
-                        tiles3.setInHand(false);
-                        player.TilesInHand.get(pointer2+1).setInHand(false);
-                        player.TilesInHand.get(pointer2+2).setInHand(false);
-                        player.TilesInHand.get(pointer2+3).setInHand(false);
-                        player.three++;
-                        break;
-                    }
-                }
-                find = true;
+    public static Tiles AnGang(Player player,Tiles tile){//return the tiles that the current player choose to AnGang
+        player.TilesInHand.add(tile);
+        player.TilesInHand = Tiles_management.NeatenTile(player.TilesInHand);
+        int pointer = -1;
+        for(Tiles tile1: player.TilesInHand){
+            pointer++;
+            if(tile1.isSame(tile)){
+                tile1.setInHand(false);
+                player.TilesInHand.get(pointer+1).setInHand(false);
+                player.TilesInHand.get(pointer+2).setInHand(false);
+                player.TilesInHand.get(pointer+3).setInHand(false);
+                player.GangTiles.add(tile1);
+                player.GangTiles.add(player.TilesInHand.get(pointer+1));
+                player.GangTiles.add(player.TilesInHand.get(pointer+2));
+                player.GangTiles.add(player.TilesInHand.get(pointer+3));
+                player.three++;
                 break;
             }
         }
-        if(!find){
-            System.out.println("Sorry, you enter the wrong tile, please try it again.");
-            AnGang(player);
-        }
+        return null;
     }
 
     @Test
